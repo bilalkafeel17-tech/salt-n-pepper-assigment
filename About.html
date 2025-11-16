@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salt'n Pepper Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, sans-serif;
+            transition: 0.3s ease;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #000;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        nav ul li a:hover {
+            color: #c00;
+        }
+
+        .btn-order {
+            background-color: #c00;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Main content */
+        .content-area {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        h1, h2, h3, h4 {
+            color: #c00;
+        }
+
+        p {
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .restaurant-listing,
+        .express-concept-listing {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .restaurant-listing.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-content, .image-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .image-placeholder {
+            background-color: #333;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: auto;
+        }
+
+        .location-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: #222;
+            padding-bottom: 20px;
+            border-radius: 5px;
+            width: calc(33.33% - 20px);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .card-text {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            color: #c00;
+            margin-bottom: 10px;
+        }
+
+        .card-title-lg {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .phone {
+            font-weight: bold;
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 60px 0 0;
+            font-size: 14px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+
+        .col-heading {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .footer-col a {
+            color: #ccc;
+        }
+
+        .footer-col a:hover {
+            color: #c00;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+            border-top: 1px solid #333;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 200px;
+                flex-direction: column;
+                background-color: #111;
+                display: none;
+                padding: 15px;
+                border-radius: 5px;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+                color: #fff;
+            }
+
+            .restaurant-listing,
+            .express-concept-listing {
+                flex-direction: column;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            nav ul {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img width="140px" src="https://images-beta.tossdown.com/site/65b73fb7-2706-4440-87b9-9555fcd0ba80.webp" alt="Logo">
+        </div>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Publication</a></li>
+                <li><a href="#">Branches</a></li>
+                <li><a href="#"><i class="fas fa-shopping-cart"></i></a></li>
+                <li><a href="#" class="btn-order">Order Online</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-area">
+        <!-- Introduction -->
+        <section class="section">
+            <h1>Introduction</h1>
+            <p>The Salt'n Pepper is Pakistan's most recognized and distinguished hospitality brand...</p>
+            <p>The Salt'n Pepper Restaurants are an example of gracious dining, outstanding service...</p>
+        </section>
+
+        <!-- Restaurant listings -->
+        <section class="section">
+            <h2>Restaurant</h2>
+            <div class="restaurant-listing">
+                <div class="text-content">
+                    <h3>Salt'n Pepper Restaurant</h3>
+                    <p>The Salt'n Pepper Restaurants at Mall and Liberty Market Lahore...</p>
+                </div>
+                <div class="image-content">
+                    <div class="image-placeholder">
+                        <img src="https://images-beta.tossdown.com/site/49597e50-0648-4397-bf3c-b8569d5cd8c0.webp" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="restaurant-listing reverse">
+                <div class="image-content">
+                    <div class="image-placeholder">
+                        <img src="https://images-beta.tossdown.com/site/63fd2f60-92e8-4f52-a0b7-4da1e2ebe04d.webp" alt="">
+                    </div>
+                </div>
+                <div class="text-content">
+                    <h3>Salt'n Pepper Restaurants (1992)</h3>
+                    <p>The Salt'n Pepper Village Restaurant in Lahore is considered...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Express Section -->
+        <section class="section express-section">
+            <h2>Salt'n Pepper Express</h2>
+            <p class="tagline">Salt'n Pepper - the food connoisseur every food lover cherishes...</p>
+            <div class="express-concept-listing">
+                <div class="image-content">
+                    <div class="image-placeholder">
+                        <img src="https://images-beta.tossdown.com/site/55a91bb0-3996-456a-9ae0-0b33ba82ec08.webp" alt="">
+                    </div>
+                </div>
+                <div class="text-content">
+                    <p>Salt'n Pepper Restaurants were founded in an effort to capitalize...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Cards -->
+        <section class="location-section">
+            <div class="location-cards">
+                <div class="card">
+                    <img src="https://images-beta.tossdown.com/site/13428878-04b9-4d03-97a1-3d935a48a2ad.webp" alt="">
+                    <div class="card-text">
+                        <h4 class="card-title">Salt'n Pepper Express Bahria Town</h4>
+                        <p>Arwa Heights Building # 1 Nishat Block, Sector F, Bahria Town Lahore</p>
+                        <p class="phone">Ph: 042-111-100-678</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images-beta.tossdown.com/site/39a901e5-3e94-4a17-9f40-1c8a6d8b9479.webp" alt="">
+                    <div class="card-text">
+                        <h4 class="card-title">Salt'n Pepper Express Packages Mall</h4>
+                        <p>First Floor Packages Mall</p>
+                        <p class="phone">Ph: 0333-0310514</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images-beta.tossdown.com/site/f3c7f6aa-5906-4d23-9ce1-68179de77f5d.webp" alt="">
+                    <div class="card-text">
+                        <h4 class="card-title">Salt'n Pepper Express Emporium Mall</h4>
+                        <p>2nd Floor, Food Court Emporium Mall</p>
+                        <p class="phone">Ph: 0311-1100947</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col col-description">
+                <div class="logo">Salt'n Pepper <span class="restaurant-text">Restaurant</span></div>
+                <p>The Salt'n Pepper Restaurants are an example of gracious dining, outstanding service...</p>
+                <div class="terms-links">
+                    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="col-heading">Site Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Deals</a></li>
+                    <li><a href="#">Photos</a></li>
+                    <li><a href="#">Publications</a></li>
+                    <li><a href="#">Feedback</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="col-heading">Contact Us</h4>
+                <p>Foodconsults (Pvt) Ltd</p>
+                <p>23-Usman Block, New Garden Town, Lahore, Pakistan</p>
+                <p>Ph: +92 42 358 509 31</p>
+                <p>Email: snpc@brain.net.pk</p>
+            </div>
+
+            <div class="footer-col col-follow">
+                <h4 class="col-heading">Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">F</a>
+                    <a href="#" class="social-icon">I</a>
+                    <a href="#" class="social-icon">T</a>
+                    <a href="#" class="social-icon">Y</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Powered by <a href="#">tossdown.com</a></p>
+            <p>© 2023 Salt'n Pepper Restaurant</p>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navUl = document.querySelector('nav ul');
+
+        hamburger.addEventListener('click', () => {
+            navUl.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
